@@ -34,3 +34,4 @@
 - 测试文件：11 个（`tests/` 目录下）
 - 断言直接指向四条验收标准的用例：4 个（每个 AC 一个主用例文件）
 - 演示脚本输出：`docs/checks/demo-scenarios.log`（4 个场景，EXIT_CODE=0）
+- 干净克隆复跑：`docs/checks/pytest-clean-clone.log`（`git clone` 后在 `clean/` 目录复跑，EXIT_CODE=0，47 passed）
