@@ -35,7 +35,7 @@ python -m pytest -q
 预期输出（末尾一行）：
 
 ```
-47 passed, 1 warning in 3.77s
+47 passed, 1 warning
 ```
 
 干净克隆复跑的结果见 `docs/checks/pytest-clean-clone.log`。

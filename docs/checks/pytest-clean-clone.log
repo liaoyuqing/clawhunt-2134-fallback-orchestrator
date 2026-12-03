@@ -1,5 +1,5 @@
 $ git clone <repo> clean && cd clean && python -m pytest -v
-# clean clone HEAD: 48ee89ac92a00a1220514f6a1d52d7bac4f6c565
+# clean clone tree 48ee89a
 # python Python 3.11.9
 
 ============================= test session starts =============================
@@ -68,6 +68,6 @@ C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:4
     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 47 passed, 1 warning in 4.83s ========================
+======================== 47 passed, 1 warning in 3.88s ========================
 
 EXIT_CODE=0

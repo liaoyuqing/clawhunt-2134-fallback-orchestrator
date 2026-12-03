@@ -1,4 +1,5 @@
 $ python -m fallback_orchestrator
+# demo uses only fictional models and local scripted providers
 
 {
   "scenario": "ac1_circuit_open",
