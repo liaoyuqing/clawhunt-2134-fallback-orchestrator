@@ -1,0 +1,122 @@
+$ python -m fallback_orchestrator
+
+{
+  "scenario": "ac1_circuit_open",
+  "model_id": "fictional-model-b",
+  "fallback_used": true,
+  "attempts": [
+    {
+      "model_id": "fictional-model-a",
+      "vendor": "vendor-alpha",
+      "status": "skipped",
+      "reason_code": "circuit_open",
+      "upstream_calls": 0,
+      "switch_reason": "circuit_open",
+      "detail": "circuit_open"
+    },
+    {
+      "model_id": "fictional-model-b",
+      "vendor": "vendor-beta",
+      "status": "succeeded",
+      "reason_code": "ok",
+      "upstream_calls": 1
+    }
+  ],
+  "switches": [
+    {
+      "from_model": "fictional-model-a",
+      "to_model": "fictional-model-b",
+      "reason": "circuit_open"
+    }
+  ]
+}
+{
+  "scenario": "ac2_context_window",
+  "model_id": "fictional-model-c",
+  "fallback_used": true,
+  "attempts": [
+    {
+      "model_id": "fictional-model-a",
+      "vendor": "vendor-alpha",
+      "status": "failed",
+      "reason_code": "upstream_timeout",
+      "upstream_calls": 1,
+      "switch_reason": "retry_exhausted",
+      "detail": "retry_budget_exhausted"
+    },
+    {
+      "model_id": "fictional-model-b",
+      "vendor": "vendor-beta",
+      "status": "skipped",
+      "reason_code": "capability_mismatch",
+      "upstream_calls": 0,
+      "switch_reason": "capability_mismatch",
+      "detail": "estimated_prompt_tokens_exceed_context_window"
+    },
+    {
+      "model_id": "fictional-model-c",
+      "vendor": "vendor-gamma",
+      "status": "succeeded",
+      "reason_code": "ok",
+      "upstream_calls": 1
+    }
+  ],
+  "switches": [
+    {
+      "from_model": "fictional-model-a",
+      "to_model": "fictional-model-b",
+      "reason": "retry_exhausted"
+    },
+    {
+      "from_model": "fictional-model-b",
+      "to_model": "fictional-model-c",
+      "reason": "capability_mismatch"
+    }
+  ]
+}
+{
+  "scenario": "ac3_all_failed",
+  "code": "ALL_PROVIDERS_FAILED",
+  "failure_reasons": [
+    "upstream_timeout",
+    "upstream_rate_limited",
+    "upstream_server_error"
+  ],
+  "attempts": [
+    {
+      "model_id": "fictional-model-a",
+      "vendor": "vendor-alpha",
+      "status": "failed",
+      "reason_code": "upstream_timeout",
+      "upstream_calls": 1,
+      "switch_reason": "retry_exhausted",
+      "detail": "retry_budget_exhausted"
+    },
+    {
+      "model_id": "fictional-model-b",
+      "vendor": "vendor-beta",
+      "status": "failed",
+      "reason_code": "upstream_rate_limited",
+      "upstream_calls": 1,
+      "switch_reason": "retry_exhausted",
+      "detail": "retry_budget_exhausted"
+    },
+    {
+      "model_id": "fictional-model-c",
+      "vendor": "vendor-gamma",
+      "status": "failed",
+      "reason_code": "upstream_server_error",
+      "upstream_calls": 1,
+      "switch_reason": "retry_exhausted",
+      "detail": "retry_budget_exhausted"
+    }
+  ]
+}
+{
+  "scenario": "ac4_fallback_disabled",
+  "code": "PREFERRED_PROVIDER_FAILED",
+  "model_a_calls": 1,
+  "model_b_calls": 0
+}
+
+EXIT_CODE=0
